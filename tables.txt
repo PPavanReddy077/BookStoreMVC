@@ -1,0 +1,45 @@
+CREATE TABLE book (
+    bookid INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(100) NOT NULL,
+    author VARCHAR(50) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    pdfName VARCHAR(100) NOT NULL,
+    pdfData MEDIUMBLOB NOT NULL
+);
+CREATE TABLE USER( 
+	userid INT primary key not null AUTO_INCREMENT,
+	username varchar(100) not null,
+	email varchar(100) not null unique,
+	password varchar(100) not null,
+	role varchar(15) not null default 'users'
+);
+CREATE TABLE ratings (
+    rating_id INT PRIMARY KEY AUTO_INCREMENT,
+    bookid INT NOT NULL,
+    userid INT NOT NULL,
+    score INT CHECK (score >= 1 AND score <= 5),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (bookid) REFERENCES book(bookid) ON DELETE CASCADE,
+    FOREIGN KEY (userid) REFERENCES user(userid) ON DELETE CASCADE,
+    UNIQUE (bookid, userid)
+);
+create table bookprice(
+    bookpriceid int primary key auto_increment,
+    bookid int not null,
+    amount decimal(10,2) not null,
+    created_at timestamp default current_timestamp,
+    foreign key(bookid) references book(bookid) on delete cascade
+);
+CREATE TABLE payment (
+    paymentid INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(100) NOT NULL,
+    bookid INT NOT NULL,
+    gateway VARCHAR(30) DEFAULT 'RAZORPAY',
+    razorpayorderid VARCHAR(100) NOT NULL,
+    razorpaypaymentid VARCHAR(100) NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    currency VARCHAR(10) DEFAULT 'INR',
+    paymentstatus VARCHAR(20) DEFAULT 'SUCCESS',
+    payment_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (bookid) REFERENCES book(bookid) ON DELETE CASCADE
+);
